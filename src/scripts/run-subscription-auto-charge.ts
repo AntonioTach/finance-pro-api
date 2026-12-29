@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
-import { SubscriptionAutoChargeService } from '../subscriptions/subscription-auto-charge.service';
+import { SubscriptionAutoChargeService } from '../finance/subscriptions/subscription-auto-charge.service';
 
 async function run() {
   const app = await NestFactory.createApplicationContext(AppModule);
