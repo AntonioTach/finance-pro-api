@@ -16,8 +16,13 @@ export class UpdateUserDto {
 
   @IsString()
   @IsOptional()
-  @IsIn(['dark', 'light', 'sand', 'midnight', 'ocean', 'aurora', 'pink-light', 'violet', 'ice', 'graphite'])
+  @IsIn(['dark', 'light', 'sand', 'midnight', 'ocean', 'aurora', 'pink-light', 'violet', 'ice', 'graphite', 'mono'])
   theme?: string;
+
+  @IsString()
+  @IsOptional()
+  @IsIn(['luminoso', 'minimal', 'sereno'])
+  uiStyle?: string;
 
   @IsString()
   @IsOptional()

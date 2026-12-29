@@ -54,6 +54,16 @@ export class User extends Model {
   })
   theme: string;
 
+  /** UI style (shape/effects), independent from the theme (colors). */
+  @Default('luminoso')
+  @Column({
+    type: DataType.STRING(20),
+    allowNull: false,
+    defaultValue: 'luminoso',
+    field: 'ui_style',
+  })
+  uiStyle: string;
+
   @Default('es')
   @Column({
     type: DataType.STRING(10),
