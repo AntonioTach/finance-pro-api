@@ -77,8 +77,8 @@ export class ProjectsService {
   // ── Tasks: queries ────────────────────────────────────────────────────────
 
   /**
-   * `view=today|pending|ideas` → global views, which skip tasks of archived projects.
-   * `projectId` alone → every task of that project (board columns + ideas tab).
+   * `view=today|pending` → global views, which skip tasks of archived projects.
+   * `projectId` alone → every task of that project (board columns).
    */
   async listTasks(userId: string, q: TaskQueryDto): Promise<ProjectTask[]> {
     if (!q.view) {
@@ -100,21 +100,19 @@ export class ProjectsService {
 
     let order: [string, string][] = [['createdAt', 'DESC']];
     if (q.view === 'today') {
-      and.push({ status: { [Op.notIn]: [TaskStatus.IDEA, TaskStatus.DONE] } });
+      and.push({ status: { [Op.ne]: TaskStatus.DONE } });
       and.push({ [Op.or]: [{ plannedDate: { [Op.lte]: q.today } }, { dueDate: { [Op.lte]: q.today } }] });
       order = [
         ['dueDate', 'ASC NULLS LAST'],
         ['plannedDate', 'ASC NULLS LAST'],
         ['createdAt', 'ASC'],
       ];
-    } else if (q.view === 'pending') {
+    } else {
       and.push({ status: [...OPEN_STATUSES] });
       order = [
         ['dueDate', 'ASC NULLS LAST'],
         ['createdAt', 'DESC'],
       ];
-    } else {
-      and.push({ status: TaskStatus.IDEA });
     }
 
     return ProjectTask.findAll({ where: { [Op.and]: and }, include: [PROJECT_REF], order });

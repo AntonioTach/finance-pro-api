@@ -5,7 +5,7 @@
 import { Area } from './models/project.model';
 import { TaskStatus } from './models/project-task.model';
 
-/** Statuses shown as columns on a project's board (ideas live in their own tab). */
+/** Statuses shown as columns on a project's board (every status). */
 export const BOARD_STATUSES: readonly TaskStatus[] = [
   TaskStatus.PENDING,
   TaskStatus.IN_PROGRESS,
@@ -46,12 +46,12 @@ export function isBlocked(task: { blockedReason?: string | null }): boolean {
   return !!task.blockedReason?.trim();
 }
 
-/** "Hoy": planned or due on/before the client's local `today`, excluding ideas and done. */
+/** "Hoy": planned or due on/before the client's local `today`, excluding done. */
 export function inToday(
   task: { status: TaskStatus; plannedDate?: string | null; dueDate?: string | null },
   today: string,
 ): boolean {
-  if (task.status === TaskStatus.IDEA || task.status === TaskStatus.DONE) return false;
+  if (task.status === TaskStatus.DONE) return false;
   return (!!task.plannedDate && task.plannedDate <= today) || (!!task.dueDate && task.dueDate <= today);
 }
 
