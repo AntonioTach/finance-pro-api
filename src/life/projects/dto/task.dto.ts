@@ -99,12 +99,12 @@ export class MoveTaskDto {
   index: number;
 }
 
-export const TASK_VIEWS = ['today', 'pending', 'ideas'] as const;
+export const TASK_VIEWS = ['today', 'pending'] as const;
 export type TaskView = (typeof TASK_VIEWS)[number];
 
 /**
  * Query of GET /life/tasks. Global views (`view`) skip tasks of archived projects;
- * `projectId` without a view returns every task of that project (board + ideas tab).
+ * `projectId` without a view returns every task of that project (board).
  */
 export class TaskQueryDto {
   @IsOptional() @IsIn(TASK_VIEWS) view?: TaskView;

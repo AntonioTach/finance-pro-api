@@ -22,7 +22,6 @@ export enum TaskType {
 }
 
 export enum TaskStatus {
-  IDEA = 'idea',
   PENDING = 'pending',
   IN_PROGRESS = 'in_progress',
   IN_REVIEW = 'in_review',

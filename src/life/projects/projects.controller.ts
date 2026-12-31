@@ -1,6 +1,8 @@
 import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
 import { NotesService } from './notes.service';
+import { IdeasService } from './ideas.service';
+import { SaveIdeasDto } from './dto/ideas.dto';
 import { CreateProjectDto, ProjectQueryDto, UpdateProjectDto } from './dto/project.dto';
 import { CreateTaskDto, MoveTaskDto, TaskQueryDto, UpdateTaskDto } from './dto/task.dto';
 import { CreateNoteDto, NoteQueryDto, UpdateNoteDto } from './dto/note.dto';
@@ -99,5 +101,38 @@ export class NotesController {
   @Delete(':id')
   remove(@Param('id', ParseUUIDPipe) id: string, @GetUser() user: User) {
     return this.service.remove(id, user.id);
+  }
+}
+
+/** `/api/life/ideas` — free Markdown documents: one general + one per project. */
+@Controller('life/ideas')
+@UseGuards(JwtAuthGuard)
+export class IdeasController {
+  constructor(private readonly service: IdeasService) {}
+
+  /** The general document + the non-empty documents of active projects. */
+  @Get()
+  overview(@GetUser() user: User) {
+    return this.service.overview(user.id);
+  }
+
+  @Get('general')
+  getGeneral(@GetUser() user: User) {
+    return this.service.get(user.id, null);
+  }
+
+  @Patch('general')
+  saveGeneral(@GetUser() user: User, @Body() dto: SaveIdeasDto) {
+    return this.service.save(user.id, null, dto.body);
+  }
+
+  @Get('projects/:projectId')
+  getProject(@Param('projectId', ParseUUIDPipe) projectId: string, @GetUser() user: User) {
+    return this.service.get(user.id, projectId);
+  }
+
+  @Patch('projects/:projectId')
+  saveProject(@Param('projectId', ParseUUIDPipe) projectId: string, @GetUser() user: User, @Body() dto: SaveIdeasDto) {
+    return this.service.save(user.id, projectId, dto.body);
   }
 }

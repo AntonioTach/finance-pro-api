@@ -11,7 +11,7 @@ import {
   isOpen,
 } from './task-rules';
 
-const { IDEA, PENDING, IN_PROGRESS, IN_REVIEW, DONE } = TaskStatus;
+const { PENDING, IN_PROGRESS, IN_REVIEW, DONE } = TaskStatus;
 
 describe('task-rules', () => {
   describe('completedAtFor', () => {
@@ -52,7 +52,7 @@ describe('task-rules', () => {
       expect(isBlocked({})).toBe(false);
     });
     it('open = pending, in progress, in review', () => {
-      expect([IDEA, PENDING, IN_PROGRESS, IN_REVIEW, DONE].map(isOpen)).toEqual([false, true, true, true, false]);
+      expect([PENDING, IN_PROGRESS, IN_REVIEW, DONE].map(isOpen)).toEqual([true, true, true, false]);
     });
   });
 
@@ -67,8 +67,7 @@ describe('task-rules', () => {
       expect(inToday({ status: PENDING, plannedDate: '2026-12-30' }, today)).toBe(false);
       expect(inToday({ status: PENDING }, today)).toBe(false);
     });
-    it('excludes ideas and done', () => {
-      expect(inToday({ status: IDEA, plannedDate: today }, today)).toBe(false);
+    it('excludes done', () => {
       expect(inToday({ status: DONE, dueDate: today }, today)).toBe(false);
     });
   });
