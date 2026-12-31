@@ -99,7 +99,7 @@ export class MoveTaskDto {
   index: number;
 }
 
-export const TASK_VIEWS = ['today', 'pending'] as const;
+export const TASK_VIEWS = ['today', 'pending', 'board'] as const;
 export type TaskView = (typeof TASK_VIEWS)[number];
 
 /**

@@ -77,7 +77,8 @@ export class ProjectsService {
   // ── Tasks: queries ────────────────────────────────────────────────────────
 
   /**
-   * `view=today|pending` → global views, which skip tasks of archived projects.
+   * `view=today|pending|board` → global views, which skip tasks of archived projects
+   * (`board` = every status, for the general kanban).
    * `projectId` alone → every task of that project (board columns).
    */
   async listTasks(userId: string, q: TaskQueryDto): Promise<ProjectTask[]> {
@@ -105,6 +106,11 @@ export class ProjectsService {
       order = [
         ['dueDate', 'ASC NULLS LAST'],
         ['plannedDate', 'ASC NULLS LAST'],
+        ['createdAt', 'ASC'],
+      ];
+    } else if (q.view === 'board') {
+      order = [
+        ['dueDate', 'ASC NULLS LAST'],
         ['createdAt', 'ASC'],
       ];
     } else {
